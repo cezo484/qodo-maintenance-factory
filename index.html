@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Maintenance Factory Log</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <p class="eyebrow">Qodo Hackathon project</p>
+      <h1>Maintenance Factory Log</h1>
+      <p>Record equipment maintenance work, track open jobs, and export a clean log.</p>
+    </header>
+
+    <main>
+      <section class="summary" aria-label="Maintenance summary">
+        <article><span id="summary-total">0</span><small>Total</small></article>
+        <article><span id="summary-open">0</span><small>Open</small></article>
+        <article><span id="summary-progress">0</span><small>In progress</small></article>
+        <article><span id="summary-overdue">0</span><small>Overdue</small></article>
+      </section>
+
+      <section class="panel" aria-labelledby="add-entry-title">
+        <h2 id="add-entry-title">Add maintenance entry</h2>
+        <form id="entry-form">
+          <label>
+            Asset
+            <input name="asset" required maxlength="80" placeholder="Air Compressor AC-01" />
+          </label>
+          <label>
+            Date
+            <input name="date" type="date" required />
+          </label>
+          <label>
+            Technician
+            <input name="technician" required maxlength="80" placeholder="Maintenance Team" />
+          </label>
+          <label>
+            Type
+            <select name="type">
+              <option value="inspection">Inspection</option>
+              <option value="repair">Repair</option>
+              <option value="preventive">Preventive</option>
+              <option value="calibration">Calibration</option>
+            </select>
+          </label>
+          <label>
+            Status
+            <select name="status">
+              <option value="open">Open</option>
+              <option value="in-progress">In progress</option>
+              <option value="done">Done</option>
+            </select>
+          </label>
+          <label class="wide">
+            Notes
+            <textarea name="notes" maxlength="500" rows="3" placeholder="What was checked, repaired, or planned?"></textarea>
+          </label>
+          <button type="submit">Add entry</button>
+          <p id="form-error" class="error" role="alert"></p>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="entries-title">
+        <div class="section-heading">
+          <h2 id="entries-title">Entries</h2>
+          <div class="actions">
+            <button id="export-json" type="button">Export JSON</button>
+            <button id="export-csv" type="button">Export CSV</button>
+            <button id="reset-demo" type="button">Reset demo data</button>
+          </div>
+        </div>
+
+        <div class="filters">
+          <label>
+            Search
+            <input id="search" type="search" placeholder="Asset, technician, note..." />
+          </label>
+          <label>
+            Status
+            <select id="status-filter">
+              <option value="all">All statuses</option>
+              <option value="open">Open</option>
+              <option value="in-progress">In progress</option>
+              <option value="done">Done</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="entries" class="entries"></div>
+        <p id="empty-state" class="empty" hidden>No entries match the current filters.</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>Built as a small static tool with an evidence-first review factory around it.</p>
+    </footer>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
